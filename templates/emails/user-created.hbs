@@ -1,0 +1,31 @@
+{{> header title=(concat "¡Bienvenido, " fullName "!")}}
+
+<p>
+  Tu cuenta ha sido creada correctamente en nuestro sistema.
+</p>
+
+{{#> info-box}}
+  <p style="margin: 5px 0;">
+    <strong>Usuario:</strong> {{username}} | {{email}}
+  </p>
+  <p style="margin: 5px 0;">
+    <strong>Contraseña temporal:</strong>
+    <code style="background-color: #FFFFFF; padding: 5px; border-radius: 3px;">
+      {{password}}
+    </code>
+  </p>
+{{/info-box}}
+
+{{#> alert-box textColor="#797878FF"}}
+  <strong>⚠️ Importante:</strong> Esta es una contraseña temporal.
+  <strong>Debes cambiarla inmediatamente</strong> después de tu primer inicio de sesión por razones de seguridad.
+{{/alert-box}}
+
+<p style="margin-top: 20px">
+  <a href="{{loginUrl}}"
+    style="background-color: #223771; color: #FFFFFF; padding: 12px 24px; text-decoration: none; border-radius: 5px; display: inline-block;">
+    Iniciar Sesión
+  </a>
+</p>
+
+{{> footer}}

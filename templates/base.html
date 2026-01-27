@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>EMTEL S.A. E.S.P.</title>
+    <style>
+      /* Reset y estilos globales */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Raleway', 'Montserrat', 'Verdana', Arial, sans-serif;
+        color: #4d4d4d;
+        background-color: #e6e6e6;
+        line-height: 1.6;
+        margin: 0;
+        padding: 0;
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+      }
+
+      img {
+        border: 0;
+        height: auto;
+        line-height: 100%;
+        outline: none;
+        text-decoration: none;
+        -ms-interpolation-mode: bicubic;
+      }
+
+      /* Contenedor principal */
+      .email-wrapper {
+        width: 100%;
+        background-color: #ffffff;
+        padding: 20px 0;
+      }
+
+      .email-container {
+        max-width: 650px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        border-radius: 5px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      /* Header */
+      .header {
+        background-color: #223771;
+        color: white;
+        padding: 30px 20px;
+        text-align: center;
+        position: relative;
+      }
+
+      .header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+        opacity: 0.5;
+      }
+
+      .logo-container {
+        position: relative;
+        z-index: 2;
+      }
+
+      .company-logo {
+        background-color: rgba(255, 255, 255, 0.95);
+        width: 110px;
+        height: 110px;
+        border-radius: 55px;
+        margin: 0 auto 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        overflow: hidden;
+      }
+
+      .company-logo img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        padding: 10px;
+      }
+
+      .company-name {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        letter-spacing: -0.5px;
+        font-family: 'Raleway', Arial, sans-serif;
+      }
+
+      .company-subtitle {
+        font-size: 14px;
+        opacity: 0.95;
+        font-weight: 500;
+        letter-spacing: 1px;
+        font-family: 'Montserrat', Arial, sans-serif;
+      }
+
+      /* Contenido principal */
+      .content {
+        padding: 40px 30px;
+        background-color: #ffffff;
+      }
+
+      .content h1,
+      .content h2,
+      .content h3 {
+        color: #223771;
+        margin-bottom: 15px;
+        font-weight: 600;
+        font-family: 'Raleway', Arial, sans-serif;
+      }
+
+      .content h1 {
+        font-size: 24px;
+        border-bottom: 2px solid #5ebeec;
+        padding-bottom: 10px;
+      }
+
+      .content h2 {
+        font-size: 20px;
+      }
+
+      .content h3 {
+        font-size: 18px;
+      }
+
+      .content p {
+        margin-bottom: 16px;
+        color: #4a5568;
+        font-size: 15px;
+      }
+
+      .content ul,
+      .content ol {
+        margin: 16px 0 16px 20px;
+        color: #4a5568;
+      }
+
+      .content li {
+        margin-bottom: 8px;
+      }
+
+      .content a {
+        color: #223771;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .content a:hover {
+        text-decoration: underline;
+      }
+
+      /* Botones */
+      .btn {
+        display: inline-block;
+        padding: 12px 24px;
+        background-color: #223771;
+        color: white !important;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(34, 55, 113, 0.3);
+        font-family: 'Raleway', Arial, sans-serif;
+      }
+
+      .btn:hover {
+        background-color: #1a2a5c;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(34, 55, 113, 0.4);
+        text-decoration: none !important;
+      }
+
+      .btn-accent {
+        background-color: #c3162e;
+      }
+
+      .btn-accent:hover {
+        background-color: #a0121f;
+      }
+
+      .btn-website {
+        display: inline-block;
+        padding: 12px 28px;
+        background-color: #5ebeec;
+        color: #223771 !important;
+        font-weight: 700;
+        font-size: 15px;
+        border-radius: 8px;
+        text-decoration: none;
+        border: 1px solid #5ebeec;
+        box-shadow: 0 2px 8px rgba(94, 190, 236, 0.15);
+        transition:
+          background 0.2s,
+          box-shadow 0.2s,
+          color 0.2s;
+        text-align: center;
+        font-family: 'Raleway', Arial, sans-serif;
+      }
+      .btn-website:hover {
+        background-color: #223771;
+        color: #fff !important;
+        border-color: #223771;
+        box-shadow: 0 4px 16px rgba(34, 55, 113, 0.18);
+        text-decoration: none;
+      }
+
+      /* Divisor */
+      .divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #5ebeec, transparent);
+        margin: 30px 0;
+      }
+
+      /* Footer */
+      .footer {
+        background-color: #f8fafc;
+        padding: 30px 20px;
+        border-top: 1px solid #e1e8ed;
+      }
+
+      .footer-content {
+        text-align: center;
+        color: #64748b;
+      }
+
+      .company-info {
+        margin-bottom: 20px;
+      }
+
+      .company-info h4 {
+        color: #223771;
+        font-size: 16px;
+        margin-bottom: 10px;
+        font-weight: 600;
+        font-family: 'Raleway', Arial, sans-serif;
+      }
+
+      .contact-info {
+        font-size: 13px;
+        line-height: 1.5;
+        margin-bottom: 5px;
+      }
+
+      .contact-info strong {
+        color: #374151;
+      }
+
+      .copyright {
+        font-size: 12px;
+        color: #9ca3af;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #e1e8ed;
+      }
+
+      /* Responsive */
+      @media only screen and (max-width: 600px) {
+        .email-wrapper {
+          padding: 10px 0;
+        }
+
+        .email-container {
+          border-radius: 0;
+          margin: 0 10px;
+        }
+
+        .header {
+          padding: 25px 15px;
+        }
+
+        .company-name {
+          font-size: 24px;
+        }
+
+        .content {
+          padding: 30px 20px;
+        }
+
+        .footer {
+          padding: 25px 15px;
+        }
+
+        .btn {
+          display: block;
+          text-align: center;
+          margin: 10px 0;
+        }
+      }
+
+      /* Compatibilidad con clientes de email */
+      @media screen and (-webkit-min-device-pixel-ratio: 0) {
+        .content,
+        .footer {
+          font-family: 'Raleway', 'Montserrat', Arial, sans-serif !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="email-wrapper">
+      <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+          <div class="logo-container">
+            <div class="company-logo">
+              <!-- URL del logo de EMTEL -->
+              <img
+                src="https://www.emtel.com.co/themes/emtel/resources/img/logo.png"
+                alt="EMTEL S.A. E.S.P. - Logo"
+              />
+            </div>
+            <h1 class="company-name">EMTEL S.A. E.S.P.</h1>
+            <p class="company-subtitle">EMPRESA DE TELECOMUNICACIONES DE POPAYÁN</p>
+          </div>
+        </div>
+
+        <!-- Contenido dinámico -->
+        <div class="content">
+          <!--
+          SEGURIDAD: El contenido HTML insertado aquí ha sido sanitizado en múltiples capas:
+          1. EmailService - Sanitización inicial del DTO
+          2. EmailTemplateRenderer - Sanitización de variables antes de renderizar
+          3. ProviderZohoService - Sanitización final antes de envío SMTP
+          4. EmailRetryConsumer - Re-sanitización de jobs reenviados
+          
+          La sanitización remueve:
+          - Event handlers maliciosos (onclick, onerror, onload, etc.)
+          - Tags <script>, <iframe>, <object>, <embed>
+          - URLs con protocolo javascript:
+          - Cualquier otro contenido potencialmente peligroso
+          
+          Es seguro usar triple-brace {{{ }}} porque el contenido ya está sanitizado.
+        -->
+          {{{EMAIL_BODY}}}
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+          <div class="footer-content">
+            <div class="company-info">
+              <h4>Empresa de Telecomunicaciones de Popayán - EMTEL S.A. E.S.P.</h4>
+              <div class="contact-info"><strong>NIT:</strong> 891.502.163-1</div>
+              <div class="contact-info">
+                <strong>Dirección:</strong> Cl 5 #5-68 B, Centro, Popayán, Cauca
+              </div>
+              <div class="contact-info"><strong>Línea Corporativa:</strong> (602) 8 333360</div>
+            </div>
+
+            <div class="copyright">
+              © 2025 Empresa de Telecomunicaciones de Popayán - EMTEL S.A. E.S.P.<br />
+              Todos los derechos reservados.<br />
+              <small>
+                Este correo fue enviado desde una dirección no monitoreada. Por favor no responda a
+                este mensaje.
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
